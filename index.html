@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101e2a">
+  <title>Atlas of Elsewhere — World Explorer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Atlas of Elsewhere home"><span class="brand-mark">✳</span><span><b>ATLAS</b><small>OF ELSEWHERE</small></span></a>
+      <div class="top-center"><div class="eyebrow"><span class="live-dot"></span> FIELD JOURNAL <i>•</i> VOL. 01</div><h1>THE LIVING WORLD</h1></div>
+      <div class="top-actions"><div class="day-chip"><span class="sun-icon">☼</span> DAY <b id="day-count">01</b></div><button id="sound-toggle" class="icon-button" aria-label="Toggle sound" title="Toggle sound">♫</button><button id="help-button" class="icon-button help" aria-label="How to play" title="How to play">?</button></div>
+    </header>
+    <main class="workspace">
+      <section class="map-frame" aria-label="Interactive world map">
+        <div class="map-heading"><span class="map-label"><i class="tiny-star">✳</i> EARTH / 001</span><span class="coord-readout" id="coord-readout">00° 00′ N &nbsp; 000° 00′ E</span><span class="map-scale">EQUAL EARTH PROJECTION <i>—</i> 1 : 42,000,000</span></div>
+        <div class="map-viewport" id="map-viewport">
+          <canvas id="world-map" aria-label="World map, click a country or city to explore"></canvas>
+          <div class="map-watermark">NORTH<br>ATLANTIC</div>
+          <div class="map-compass"><span>N</span><b>✣</b><i></i></div>
+          <div class="zoom-controls"><button id="zoom-in" aria-label="Zoom in">+</button><span id="zoom-label">100%</span><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-home" aria-label="Reset map">⌂</button></div>
+          <button id="locate-button" class="locate-button"><span>⌖</span> LOCATE ME</button>
+          <div class="map-hint" id="map-hint">DRAG TO SCAN <span>·</span> SCROLL TO ZOOM</div>
+          <div class="loading" id="map-loading"><span class="loading-icon">✳</span> CHARTING THE WORLD…</div>
+        </div>
+        <div class="map-legend"><span><i class="legend-dot city-dot"></i> CITY</span><span><i class="legend-dot capital-dot"></i> CAPITAL</span><span><i class="legend-line"></i> FRONTIER</span><span class="legend-note">177 LANDS MAPPED <i>✳</i></span></div>
+      </section>
+      <aside class="side-panel">
+        <div class="panel-topline"><span>YOUR EXPEDITION</span><span class="panel-index">01 / 06</span></div>
+        <div class="traveler-card"><div class="avatar"><span class="avatar-sun">✳</span><span class="avatar-person">♟</span></div><div class="traveler-info"><span class="sub-label">WAYFINDER</span><strong>Field Explorer</strong><small id="travel-status">Your journey begins here.</small></div><span class="badge">LV 01</span></div>
+        <div class="section-title"><h2>DISCOVERIES</h2><button id="collection-button" class="text-button">LOGBOOK ↗</button></div>
+        <div class="stats-grid"><div class="stat"><span>COUNTRIES</span><b id="country-count">00<span> / 177</span></b><div class="meter"><i id="country-meter"></i></div></div><div class="stat"><span>CITIES</span><b id="city-count">00<span> / 72</span></b><div class="meter city-meter"><i id="city-meter"></i></div></div></div>
+        <div class="journal-rule"><span>✳</span></div>
+        <div class="section-title destination-title"><h2 id="card-kicker">NEXT WAYPOINT</h2><span class="pin-icon">⌖</span></div>
+        <article class="destination-card" id="destination-card">
+          <div class="destination-art" id="destination-art"><div class="art-sun"></div><div class="art-mountain mountain-back"></div><div class="art-mountain mountain-front"></div><div class="art-water"></div><span class="art-coordinate">35° 40′ N · 139° 42′ E</span><span class="art-stamp">01</span></div>
+          <div class="destination-copy"><div class="destination-type" id="destination-type">FIRST LIGHT · CITY</div><h3 id="destination-name">Tokyo, Japan</h3><p id="destination-desc">Where neon rivers meet the morning sun. Find the world's largest city and begin your atlas.</p>
+            <div class="destination-meta"><span id="destination-region">EAST ASIA</span><span>◷ <b id="destination-distance">—</b></span></div>
+            <button id="travel-button" class="travel-button"><span>SET SAIL</span><b>→</b></button>
+          </div>
+        </article>
+        <div class="small-note"><span class="note-icon">✎</span><span id="note-text">Every journey starts with a single mark on the map.</span></div>
+      </aside>
+    </main>
+    <footer class="bottom-bar"><div class="footer-left"><span class="footer-spark">✳</span><span>AN ATLAS IS NEVER FINISHED.</span><i></i><span class="footer-muted">KEEP WANDERING.</span></div><div class="footer-right"><span>YOUR POSITION</span><b id="footer-location">OPEN SEA</b><span class="footer-separator">/</span><button id="sound-label" class="sound-label">SOUND <i class="sound-state">OFF</i></button></div></footer>
+  </div>
+  <dialog id="modal"><button class="modal-close" id="modal-close" aria-label="Close">×</button><div class="modal-content" id="modal-content"></div></dialog>
+  <script src="game.js"></script>
+</body>
+</html>
