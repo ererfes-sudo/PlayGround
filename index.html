@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#101a25"><title>Worldbound — Tiny Atlas, Big Adventure</title><link rel="icon" href="data:,"><style>
+:root{--ink:#e9e4c8;--muted:#899a9b;--panel:#17232d;--gold:#f1c66d;--mint:#8ee0bd}*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#0e171f;color:var(--ink);font-family:"Courier New",monospace}body{min-height:100vh;background:radial-gradient(ellipse at 48% -20%,#263944 0,#111c26 50%,#0c141b 100%);padding:18px}.shell{max-width:1420px;margin:auto}.topbar{height:64px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #33434a;margin-bottom:14px}.brand{display:flex;align-items:center;gap:12px}.brandmark{width:38px;height:38px;background:#d2a956;border:3px solid #f2d48a;box-shadow:inset -5px -5px #a5793e;display:grid;place-items:center;color:#34413a;font-size:23px}.brand h1{font-size:19px;letter-spacing:2px;margin:0;color:#f3edcf}.brand small{display:block;color:#91a2a0;font-size:10px;letter-spacing:1.4px;margin-top:3px}.stats{display:flex;gap:18px;color:#bac9bb;font-size:12px}.stat strong{color:var(--gold);font-size:14px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px}.map-shell{position:relative;min-height:500px;height:min(67vh,720px);overflow:hidden;border:2px solid #53625b;background:#102d40;box-shadow:0 8px 0 #091117,0 16px 40px #0008}.map-shell:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;box-shadow:inset 0 0 0 5px #15232a,inset 0 0 55px #08151b80}.map-shell canvas{width:100%;height:100%;display:block;image-rendering:pixelated;touch-action:none;cursor:grab}.map-shell canvas.dragging{cursor:grabbing}.map-overlay{position:absolute;z-index:3;pointer-events:none;background:#101b22df;border:1px solid #728078;color:#dce3c8;padding:7px 10px;font-size:10px;letter-spacing:1px}.coords{left:14px;top:14px}.zoomread{right:14px;top:14px}.map-controls{position:absolute;z-index:4;right:12px;bottom:13px;display:flex;gap:5px}.map-controls button,.small-btn{background:#17252c;border:1px solid #7d8c7c;color:#e8dfbd;font-family:inherit;cursor:pointer;min-width:34px;height:33px;font-size:16px}.map-controls button:hover,.small-btn:hover{background:#34473e;color:#fff}.map-caption{position:absolute;z-index:3;bottom:14px;left:14px;color:#d5dec5;background:#101b22df;padding:7px 10px;font-size:10px;pointer-events:none}.side{display:flex;flex-direction:column;gap:12px}.card{background:linear-gradient(145deg,#1a2831,#141f27);border:1px solid #394950;box-shadow:0 4px 0 #091117;padding:15px}.eyebrow{color:#92b2a0;font-size:10px;letter-spacing:1.5px;text-transform:uppercase}.card h2{font-size:15px;margin:8px 0;color:#f0e8ca;letter-spacing:.4px}.mission{min-height:177px;position:relative;overflow:hidden}.mission:after{content:"✦";position:absolute;right:13px;top:11px;color:#d0ad64;font-size:21px;opacity:.8}.clue{font-size:12px;line-height:1.65;color:#bec9b9;margin:8px 0 12px}.target{color:var(--gold)}.progress{height:8px;background:#0d171e;border:1px solid #3a4b4b;margin:10px 0 6px}.progress i{height:100%;display:block;background:linear-gradient(90deg,#7bbc9c,#f0c66f);width:0%;transition:width .3s}.micro{font-size:10px;color:#91a09b}.places{flex:1;min-height:170px}.place-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}.place-chip{font:10px inherit;font-family:inherit;background:#202f35;border:1px solid #465650;color:#c3cebc;padding:6px 8px;cursor:pointer}.place-chip:hover,.place-chip.active{border-color:#e5bd66;color:#ffe09a;background:#3b3526}.place-chip.found{border-color:#639b7e;color:#96dfb7}.log{min-height:95px}.logline{font-size:10px;line-height:1.6;color:#aebdb2;margin-top:8px}.bottom{margin-top:13px;display:flex;justify-content:space-between;align-items:center;color:#849590;font-size:10px;letter-spacing:.3px}.key{display:inline-block;padding:2px 5px;border:1px solid #50605b;border-bottom-width:2px;color:#d7d9c2;margin:0 2px}.toast{position:absolute;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%) scale(.95);background:#15242aee;border:2px solid #ecc56a;padding:14px 18px;text-align:center;box-shadow:0 5px 0 #091117;opacity:0;pointer-events:none;transition:.2s;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}.toast strong{display:block;color:#ffe098;font-size:14px}.toast span{font-size:10px;color:#bdcbbb}.mobile-hint{display:none}@media(max-width:850px){body{padding:10px}.layout{grid-template-columns:1fr}.map-shell{height:55vh;min-height:360px}.side{display:grid;grid-template-columns:1fr 1fr}.mission{grid-column:1/-1}.places,.log{min-height:140px}.topbar{height:55px}.stats{gap:8px;font-size:10px}}@media(max-width:560px){body{padding:8px}.brand h1{font-size:15px}.brand small{font-size:8px}.stats{gap:7px}.stat strong{font-size:12px}.layout{gap:9px}.map-shell{height:48vh;min-height:300px}.side{grid-template-columns:1fr}.mission{grid-column:auto}.places{min-height:auto}.log{min-height:auto}.bottom{font-size:9px}.mobile-hint{display:inline}}
+</style></head><body><div class="shell"><header class="topbar"><div class="brand"><div class="brandmark">✣</div><div><h1>WORLDBOUND</h1><small>THE POCKET-SIZED PLANET</small></div></div><div class="stats"><span class="stat">STAMPS <strong id="stampCount">00</strong></span><span class="stat">SCORE <strong id="score">0000</strong></span><span class="stat">RANK <strong id="rank">ROOKIE</strong></span></div></header>
+<main class="layout"><section class="map-shell" id="mapShell"><canvas id="map" aria-label="Interactive pixel-art world map"></canvas><div class="map-overlay coords" id="coords">LAT 00° · LON 000°</div><div class="map-overlay zoomread" id="zoomread">WORLD VIEW ×1</div><div class="map-caption">✦ EARTH / EQUIRECTANGULAR ATLAS <span class="mobile-hint"> · DRAG TO ROAM</span></div><div class="map-controls"><button id="zoomOut" aria-label="Zoom out">−</button><button id="zoomIn" aria-label="Zoom in">+</button><button id="home" aria-label="Reset map">⌂</button></div><div class="toast" id="toast"><strong></strong><span></span></div></section><aside class="side"><section class="card mission"><div class="eyebrow">✦ FIELD JOURNAL · <span id="missionNumber">01</span></div><h2 id="missionTitle">A World of Firsts</h2><p class="clue" id="missionClue"></p><div class="progress"><i id="progress"></i></div><div class="micro" id="progressLabel">0 / 5 discoveries</div></section><section class="card places"><div class="eyebrow">✧ ATLAS INDEX</div><h2>Pin a destination</h2><div class="micro">Select a name to find its pin, or explore the map.</div><div class="place-list" id="placeList"></div></section><section class="card log"><div class="eyebrow">✦ TRAVELER'S LOG</div><div class="logline" id="logline">Your atlas is open. Pick a destination and chart a course across the little blue planet.</div></section></aside></main><footer class="bottom"><span>40 COUNTRIES · 24 CITIES · ONE VERY LARGE ADVENTURE</span><span><span class="key">DRAG</span> PAN <span class="key">SCROLL</span> ZOOM <span class="key">←↑↓→</span> ROAM</span></footer></div><script>
+// The atlas is a hand-built, pixel-friendly equirectangular world. Coordinates are geographic.
+const W=720,H=360, map=document.querySelector('#map'), ctx=map.getContext('2d',{alpha:false});
+const world=document.createElement('canvas');world.width=W;world.height=H;const g=world.getContext('2d');
+const continents=[
+// North America
+[[-168,70],[-153,72],[-143,69],[-137,61],[-130,57],[-128,50],[-124,45],[-124,40],[-117,32],[-111,28],[-106,23],[-98,19],[-91,16],[-87,19],[-82,24],[-80,29],[-75,35],[-70,42],[-64,46],[-59,51],[-62,57],[-69,59],[-77,60],[-82,66],[-91,69],[-100,73],[-111,72],[-123,75],[-134,71],[-145,73],[-157,70]],
+// Alaska, Aleutian hint
+[[-168,65],[-162,60],[-154,57],[-148,59],[-141,60],[-137,65],[-145,68],[-153,71],[-162,70]],
+// Central America
+[[-97,20],[-91,18],[-87,16],[-85,13],[-83,10],[-79,8],[-77,9],[-81,14],[-85,18],[-91,20]],
+// Greenland
+[[-53,83],[-43,81],[-34,76],[-29,70],[-36,64],[-45,60],[-51,63],[-58,69],[-61,76]],
+// South America
+[[-81,12],[-73,10],[-66,8],[-59,5],[-52,3],[-47,-2],[-45,-8],[-39,-14],[-37,-20],[-42,-23],[-48,-26],[-50,-31],[-54,-35],[-58,-39],[-62,-45],[-67,-51],[-70,-55],[-74,-52],[-72,-44],[-75,-35],[-72,-27],[-77,-19],[-80,-10],[-79,-2],[-81,6]],
+// Europe & Asia mainland
+[[-10,36],[-9,43],[-5,48],[-8,54],[-5,58],[2,59],[5,56],[9,55],[13,55],[18,58],[23,60],[28,59],[31,55],[37,55],[40,60],[48,60],[55,58],[61,58],[67,62],[73,60],[79,57],[86,56],[92,53],[98,53],[105,57],[112,55],[120,52],[127,49],[133,48],[137,50],[142,47],[146,44],[143,40],[137,37],[130,34],[127,31],[122,29],[121,24],[116,21],[110,20],[108,16],[104,10],[108,6],[114,4],[118,8],[120,14],[124,18],[122,23],[127,26],[130,32],[135,34],[140,38],[143,43],[146,45],[150,46],[153,51],[157,56],[163,59],[169,61],[178,63],[179,55],[172,51],[168,48],[160,46],[154,43],[149,39],[145,35],[140,34],[135,32],[130,31],[127,34],[124,38],[121,40],[124,44],[130,43],[135,45],[139,48],[143,50],[146,54],[151,58],[158,61],[166,63],[175,66],[178,71],[170,71],[160,69],[150,67],[140,68],[130,69],[120,70],[110,72],[100,72],[90,73],[80,76],[70,77],[60,75],[52,72],[45,68],[39,65],[32,68],[27,71],[22,70],[18,66],[14,62],[10,59],[6,57],[1,53],[-4,49],[-8,44]],
+// Indian subcontinent, peninsula south-east Asia
+[[94,22],[89,23],[83,24],[78,29],[74,34],[70,32],[68,25],[72,20],[76,15],[79,9],[81,7],[84,10],[87,16],[92,19]],
+// Arabian peninsula
+[[35,31],[42,30],[49,29],[55,24],[57,19],[52,16],[48,13],[44,12],[42,16],[39,20],[35,22]],
+// Africa
+[[-17,37],[-7,36],[1,37],[10,37],[15,33],[21,32],[25,31],[30,31],[33,28],[35,22],[42,12],[49,11],[51,4],[45,-3],[42,-9],[38,-14],[35,-22],[31,-26],[26,-33],[19,-35],[16,-30],[13,-24],[12,-18],[10,-7],[8,2],[4,5],[-1,5],[-5,5],[-9,8],[-13,12],[-17,15],[-16,21],[-12,27],[-9,32]],
+// Madagascar
+[[49,-12],[50,-16],[48,-22],[45,-25],[44,-20],[45,-15]],
+// Japan
+[[130,31],[133,33],[136,35],[139,37],[141,41],[144,44],[146,43],[144,39],[141,35],[138,33],[134,31]],
+// Indonesia islands / New Guinea
+[[95,5],[103,1],[110,-3],[117,-4],[123,-5],[128,-3],[132,-2],[136,-4],[141,-3],[145,-6],[140,-9],[134,-8],[128,-7],[122,-8],[116,-8],[110,-7],[104,-6],[99,-3]],
+[[130,-2],[136,-2],[142,-3],[147,-5],[151,-7],[149,-9],[143,-9],[138,-8],[133,-6]],
+// Australia
+[[113,-22],[115,-15],[121,-14],[126,-13],[130,-12],[135,-12],[137,-16],[141,-17],[145,-15],[149,-17],[153,-25],[151,-30],[147,-36],[142,-39],[136,-36],[130,-34],[125,-33],[120,-29],[115,-27]],
+// UK + Iceland
+[[-8,50],[-5,51],[-3,55],[-5,59],[-8,58],[-7,54]],
+[[-24,66],[-18,66],[-14,64],[-17,63],[-22,64]],
+// Antarctica
+[[-180,-72],[-160,-70],[-145,-73],[-125,-71],[-105,-74],[-85,-72],[-65,-75],[-45,-72],[-25,-74],[-5,-71],[15,-73],[35,-70],[55,-72],[75,-70],[95,-73],[115,-70],[135,-72],[155,-69],[175,-72],[180,-78],[-180,-78]]
+];
+const cities=[
+{name:'New York',country:'United States',lon:-74,lat:41,tag:'The city that never sleeps'}, {name:'Mexico City',country:'Mexico',lon:-99,lat:19,tag:'A capital built above an ancient lake'}, {name:'Rio de Janeiro',country:'Brazil',lon:-43,lat:-23,tag:'Where mountains meet samba'}, {name:'London',country:'United Kingdom',lon:0,lat:52,tag:'A river winds past Big Ben'}, {name:'Reykjavik',country:'Iceland',lon:-22,lat:64,tag:'Fire, ice, and midnight sun'}, {name:'Cairo',country:'Egypt',lon:31,lat:30,tag:'The Nile meets the desert'}, {name:'Nairobi',country:'Kenya',lon:37,lat:-1,tag:'Safari starts at the city edge'}, {name:'Mumbai',country:'India',lon:73,lat:19,tag:'A harbor city of a thousand dreams'}, {name:'Tokyo',country:'Japan',lon:140,lat:36,tag:'Neon lights beneath Mount Fuji'}, {name:'Kathmandu',country:'Nepal',lon:85,lat:28,tag:'Gateway to the roof of the world'}, {name:'Bangkok',country:'Thailand',lon:101,lat:14,tag:'Golden temples along the river'}, {name:'Sydney',country:'Australia',lon:151,lat:-34,tag:'Sails gleam beside a blue harbor'}, {name:'Paris',country:'France',lon:2,lat:49,tag:'A little tower lights the night'}, {name:'Istanbul',country:'Türkiye',lon:29,lat:41,tag:'Two continents, one city'}, {name:'Cape Town',country:'South Africa',lon:18,lat:-34,tag:'Table Mountain guards the coast'}, {name:'Lima',country:'Peru',lon:-77,lat:-12,tag:'Desert, ocean, and ancient trails'}, {name:'Moscow',country:'Russia',lon:38,lat:56,tag:'Red squares under snowy skies'}, {name:'Seoul',country:'South Korea',lon:127,lat:37,tag:'Palaces and pixel-bright streets'}, {name:'Los Angeles',country:'United States',lon:-118,lat:34,tag:'Palm trees and silver screens'}, {name:'Buenos Aires',country:'Argentina',lon:-58,lat:-35,tag:'Tango echoes on broad avenues'}, {name:'Hanoi',country:'Vietnam',lon:106,lat:21,tag:'Lanterns float on the Red River'}, {name:'Tromsø',country:'Norway',lon:19,lat:69,tag:'Look up for the aurora'}, {name:'Antananarivo',country:'Madagascar',lon:47,lat:-19,tag:'Lemurs live on a unique island'}, {name:'Wellington',country:'New Zealand',lon:175,lat:-41,tag:'A windy harbor at the end of the map'}
+];
+const missions=[
+{title:'A World of Firsts',clue:'Find <span class="target">5 far-flung cities</span> and collect their traveler stamps. Start anywhere—the whole planet is your playground.',goal:5},
+{title:'Follow the Sun',clue:'Chart a route through <span class="target">5 different regions</span>. Find cities on as many continents as you can.',goal:5},
+{title:'The Grand Tour',clue:'The atlas is yours. Gather <span class="target">5 more stamps</span> and become a legendary globe-trotter.',goal:5}
+];
+const discovered=new Set();let score=0,mission=0,activeCity=null,zoom=1,camera={x:0,y:0},drag=null,scale=1,offset={x:0,y:0},lastGeo={lon:0,lat:0};
+const X=lon=>(lon+180)*2,Y=lat=>(90-lat)*2;
+function path(points){g.beginPath();points.forEach(([lon,lat],i)=>i?g.lineTo(X(lon),Y(lat)):g.moveTo(X(lon),Y(lat)));g.closePath()}
+function seeded(a,b){const n=Math.sin(a*127.1+b*311.7)*43758.5453;return n-Math.floor(n)}
+function buildWorld(){
+ g.fillStyle='#173d55';g.fillRect(0,0,W,H);
+ // Ocean currents and shallow-water pixel flecks
+ for(let y=4;y<H;y+=7)for(let x=3;x<W;x+=13){let n=seeded(x,y);if(n>.68){g.fillStyle=n>.91?'#24516a':'#1a455d';g.fillRect(x,y,2+(n>.9?2:0),1)}}
+ g.strokeStyle='#416a70';g.lineWidth=.55;g.setLineDash([2,3]);
+ for(let lat=-60;lat<=60;lat+=30){g.beginPath();g.moveTo(0,Y(lat));g.lineTo(W,Y(lat));g.stroke()}g.setLineDash([]);
+ // Fill each landmass then lay down biome flecks and a stepped coastline.
+ continents.forEach((poly,index)=>{path(poly);g.fillStyle=index===continents.length-1?'#c7d4bb':'#789578';g.fill();g.save();path(poly);g.clip();
+ for(let y=0;y<H;y+=3)for(let x=0;x<W;x+=4){let lon=x/2-180,lat=90-y/2,n=seeded(x,y);if(n<.63)continue;let color;
+ if(Math.abs(lat)>67)color=n>.88?'#f1e5bd':'#d9dfc4';
+ else if(lat<30&&lat>-36&&lon>-18&&lon<53)color=n>.82?'#c99c60':n>.72?'#ad8959':null;
+ else if(lat<34&&lat>-31&&lon>110&&lon<154)color=n>.82?'#b6a46e':null;
+ else if(lat<31&&lat>-18&&lon>68&&lon<93)color=n>.84?'#a69462':null;
+ else if(lat>43&&lon>32&&lon<145)color=n>.85?'#8aa07c':null;
+ else if(lat>24&&lat<58&&lon>-132&&lon<-62)color=n>.84?'#91a47e':null;
+ else color=n>.87?'#66876e':n>.8?'#879b78':null;
+ if(color){g.fillStyle=color;g.fillRect(x,y,2,2)}}g.restore();
+ g.strokeStyle=index===continents.length-1?'#d9ddc2':'#b4bd91';g.lineWidth=1.35;g.lineJoin='miter';path(poly);g.stroke();});
+ // Country boundaries, drawn as fine, broken mapmaker's ink.
+ const borders=[
+ [[-117,32],[-111,31],[-106,31],[-103,29],[-100,29],[-97,26]], [[-103,49],[-95,49],[-89,47],[-83,46]], [[-90,15],[-88,17],[-86,16],[-84,14],[-83,10]],
+ [[-67,5],[-65,-2],[-60,-5],[-55,-11],[-51,-17],[-48,-22]], [[-74,-8],[-70,-8],[-69,-15],[-72,-20]], [[-70,-18],[-67,-22],[-65,-27],[-68,-34]],
+ [[-8,42],[-2,43],[3,43],[7,43]], [[2,51],[7,51],[8,54],[14,54],[18,55]], [[13,45],[18,46],[21,45],[25,45]], [[24,35],[28,40],[33,42],[36,42]],
+ [[-8,31],[0,32],[8,32],[15,32]], [[-5,15],[2,15],[8,20],[15,20],[23,19]], [[13,0],[20,0],[28,1],[34,4]], [[20,-10],[25,-10],[32,-12]], [[20,-22],[26,-22],[31,-25]],
+ [[30,42],[36,40],[42,41],[48,40]], [[43,12],[45,15],[51,17]], [[52,30],[55,27],[57,24]],
+ [[67,24],[73,22],[77,28],[82,27],[88,27]], [[68,23],[72,21],[75,18],[78,9]], [[88,27],[92,25],[96,23],[100,22]], [[95,28],[100,28],[104,23],[108,21]], [[105,23],[110,20],[116,24],[120,23]],
+ [[109,41],[112,43],[116,44],[120,42],[124,40]], [[120,42],[125,43],[130,42]], [[128,35],[128,40]], [[135,-18],[136,-25],[139,-27],[140,-34]], [[117,-22],[122,-22],[128,-24]],
+ [[-140,60],[-135,60],[-130,57]]
+ ];g.strokeStyle='#526f66';g.lineWidth=.8;g.setLineDash([2,1]);borders.forEach(poly=>{g.beginPath();poly.forEach(([lo,la],i)=>i?g.lineTo(X(lo),Y(la)):g.moveTo(X(lo),Y(la)));g.stroke()});g.setLineDash([]);
+ // Mountain chains: tiny jagged peaks with snowlit caps
+ const ranges=[[-112,45,9],[-122,43,8],[-74,-9,10],[-71,-27,8],[-3,43,5],[10,46,7],[27,39,5],[36,42,8],[77,33,9],[86,29,8],[94,31,8],[104,36,8],[137,37,5],[36,-3,5],[146,-5,4]];
+ ranges.forEach(([lon,lat,count])=>{for(let i=0;i<count;i++){let px=X(lon+i*.7),py=Y(lat+Math.sin(i*4)*.7);g.fillStyle='#617d69';g.beginPath();g.moveTo(px-2.3,py+2);g.lineTo(px,py-2.5);g.lineTo(px+2.6,py+2);g.fill();g.fillStyle='#e0d6ad';g.fillRect(px-.5,py-2,1,1)}});
+ // Rivers and forest patches
+ const rivers=[[[-105,48],[-101,43],[-100,37],[-97,32],[-96,29]], [[-75,-5],[-65,-4],[-60,-3],[-54,-2],[-50,-1]], [[29,-3],[31,-8],[31,-15],[29,-23]], [[82,30],[84,26],[87,23],[90,22]], [[112,50],[110,45],[113,40],[116,37]]];
+ rivers.forEach(r=>{g.strokeStyle='#4a9a9d';g.lineWidth=1.2;g.beginPath();r.forEach(([lo,la],i)=>i?g.lineTo(X(lo),Y(la)):g.moveTo(X(lo),Y(la)));g.stroke();g.fillStyle='#6ac0b5';g.fillRect(X(r[0][0]),Y(r[0][1]),1,1)});
+ // Pixel clusters of forest canopy, clipped to approximate wooded belts.
+ [[-122,48,18,12],[-73,-8,24,12],[25,-4,16,13],[107,11,15,10],[112,-3,13,6],[10,0,10,7],[-84,10,9,7]].forEach(([lon,lat,dx,dy])=>{for(let i=0;i<100;i++){let x=X(lon)+seeded(i,lon)*dx*2,y=Y(lat)+seeded(i,lat)*dy*2;g.fillStyle=seeded(x,y)>.5?'#557d5e':'#608568';g.fillRect(x|0,y|0,2,2)}});
+ // Scattered island specks and an antique chart border.
+ [[-156,20],[-20,15],[57,-20],[73,-50],[167,-16],[-42,-23]].forEach(([lo,la])=>{g.fillStyle='#88a681';g.fillRect(X(lo),Y(la),3,2)});
+ g.strokeStyle='#6e8e86';g.lineWidth=1;g.strokeRect(.5,.5,W-1,H-1);
+}
+buildWorld();
+function resize(){const r=map.getBoundingClientRect();map.width=Math.max(1,Math.floor(r.width));map.height=Math.max(1,Math.floor(r.height));scale=Math.min(map.width/W,map.height/H);draw()}
+function bounds(){const s=scale*zoom;return {s,left:(map.width-W*s)/2-camera.x*s,top:(map.height-H*s)/2-camera.y*s}}
+function draw(){if(!map.width)return;const {s,left,top}=bounds();ctx.imageSmoothingEnabled=false;ctx.fillStyle='#102d40';ctx.fillRect(0,0,map.width,map.height);ctx.drawImage(world,left,top,W*s,H*s);
+ // Atlas graticule detail and scale-aware labels.
+ ctx.save();ctx.beginPath();ctx.rect(0,0,map.width,map.height);ctx.clip();
+ cities.forEach((city,i)=>{const x=left+X(city.lon)*s,y=top+Y(city.lat)*s,found=discovered.has(city.name),sel=activeCity===i;
+ if(x<-30||y<-15||x>map.width+30||y>map.height+15)return;
+ ctx.fillStyle=found?'#f5d477':sel?'#fff2a0':'#fff0bf';ctx.fillRect(Math.round(x-2),Math.round(y-2),5,5);ctx.fillStyle=found?'#a96d3f':'#624d34';ctx.fillRect(Math.round(x-1),Math.round(y-1),2,2);
+ if(sel){ctx.strokeStyle='#ffdf83';ctx.lineWidth=1;ctx.strokeRect(x-5,y-5,10,10)}
+ if(zoom>1.22||sel){ctx.font=`bold ${Math.max(9,Math.min(12,10*s))}px Courier New`;ctx.textBaseline='middle';ctx.fillStyle='#10221f';ctx.fillRect(x+5,y-7,ctx.measureText(city.name).width+5,13);ctx.fillStyle='#f1e9c9';ctx.fillText(city.name,x+7,y)}
+ });ctx.restore();
+ document.querySelector('#zoomread').textContent=zoom<1.1?'WORLD VIEW ×1':`ROAMING ×${zoom.toFixed(1)}`;
+}
+function toast(title,sub){const el=document.querySelector('#toast');el.querySelector('strong').textContent=title;el.querySelector('span').textContent=sub;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),1900)}
+function updateUI(){const total=discovered.size,step=Math.floor(total/5),m=missions[Math.min(step,missions.length-1)],within=total%5;
+ document.querySelector('#stampCount').textContent=String(total).padStart(2,'0');document.querySelector('#score').textContent=String(score).padStart(4,'0');document.querySelector('#rank').textContent=total>=15?'WAYFARER':total>=10?'NAVIGATOR':total>=5?'EXPLORER':'ROOKIE';
+ document.querySelector('#missionNumber').textContent=String(step+1).padStart(2,'0');document.querySelector('#missionTitle').textContent=m.title;document.querySelector('#missionClue').innerHTML=m.clue;document.querySelector('#progress').style.width=`${within/5*100}%`;document.querySelector('#progressLabel').textContent=`${within} / 5 discoveries · ${Math.max(0,5-within)} to next chapter`;
+ document.querySelectorAll('.place-chip').forEach((el,i)=>{el.classList.toggle('found',discovered.has(cities[i].name));el.classList.toggle('active',activeCity===i);el.textContent=(discovered.has(cities[i].name)?'✦ ':'')+cities[i].name});draw();
+}
+function selectCity(i){activeCity=i;const city=cities[i];zoom=Math.max(zoom,1.7);camera.x=X(city.lon)-W/2;camera.y=Y(city.lat)-H/2;cameraClamp();updateUI();document.querySelector('#logline').innerHTML=`<span style="color:#f1c66d">${city.name}, ${city.country}</span> · ${city.tag}. Click its glowing map pin to add the stamp to your journal.`;}
+function discover(i){const city=cities[i];activeCity=i;if(discovered.has(city.name)){toast('ALREADY CHARTED',`${city.name} is in your atlas.`);return}discovered.add(city.name);score+=100;try{localStorage.setItem('worldbound-save',JSON.stringify({found:[...discovered],score}))}catch{};updateUI();document.querySelector('#logline').innerHTML=`<span style="color:#f1c66d">STAMP COLLECTED · ${city.name}</span> — ${city.tag}.`;toast(`✦ ${city.name.toUpperCase()}`,`${city.country} · +100 atlas points`);if(discovered.size%5===0)setTimeout(()=>toast('CHAPTER COMPLETE!','Your next field journal page is ready.'),900)}
+function cameraClamp(){const maxX=Math.max(0,(W-W/zoom)/2),maxY=Math.max(0,(H-H/zoom)/2);camera.x=Math.max(-maxX,Math.min(maxX,camera.x));camera.y=Math.max(-maxY,Math.min(maxY,camera.y))}
+function setZoom(next,sx=map.width/2,sy=map.height/2){const before=bounds(),wx=(sx-before.left)/before.s,wy=(sy-before.top)/before.s;zoom=Math.max(1,Math.min(5,next));const s=scale*zoom;camera.x=W/2-(sx-(map.width-W*s)/2)/s;camera.y=H/2-(sy-(map.height-H*s)/2)/s;cameraClamp();draw()}
+function screenGeo(px,py){const b=bounds();return {lon:(px-b.left)/b.s/2-180,lat:90-(py-b.top)/b.s/2}}
+function pickCity(px,py){const b=bounds();let best=-1,dist=Infinity;cities.forEach((c,i)=>{const dx=b.left+X(c.lon)*b.s-px,dy=b.top+Y(c.lat)*b.s-py,d=dx*dx+dy*dy;if(d<dist){dist=d;best=i}});if(dist<22*22)discover(best);else{const p=screenGeo(px,py);document.querySelector('#logline').textContent=`Map location · ${Math.abs(p.lat).toFixed(1)}° ${p.lat>=0?'N':'S'}, ${Math.abs(p.lon).toFixed(1)}° ${p.lon>=0?'E':'W'}. Zoom in and find a glowing city pin!`;toast('UNCHARTED TERRITORY','Look for a glowing city pin.')}}
+const list=document.querySelector('#placeList');cities.forEach((c,i)=>{const btn=document.createElement('button');btn.className='place-chip';btn.type='button';btn.textContent=c.name;btn.title=`${c.name}, ${c.country}`;btn.addEventListener('click',()=>selectCity(i));list.appendChild(btn)});
+try{const save=JSON.parse(localStorage.getItem('worldbound-save')||'null');if(save){(save.found||[]).forEach(n=>{if(cities.some(c=>c.name===n))discovered.add(n)});score=Number(save.score)||discovered.size*100}}catch{}
+map.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;map.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,startX:e.clientX,startY:e.clientY,moved:false};map.classList.add('dragging')});
+map.addEventListener('pointermove',e=>{const r=map.getBoundingClientRect(),p=screenGeo(e.clientX-r.left,e.clientY-r.top);lastGeo=p;document.querySelector('#coords').textContent=`LAT ${Math.abs(p.lat).toFixed(1)}° ${p.lat>=0?'N':'S'} · LON ${Math.abs(p.lon).toFixed(1)}° ${p.lon>=0?'E':'W'}`;if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(e.clientX-drag.startX)+Math.abs(e.clientY-drag.startY)>5)drag.moved=true;if(drag.moved){camera.x-=dx/(scale*zoom);camera.y-=dy/(scale*zoom);cameraClamp();draw()}drag.x=e.clientX;drag.y=e.clientY}});
+map.addEventListener('pointerup',e=>{if(!drag)return;map.classList.remove('dragging');if(!drag.moved){const r=map.getBoundingClientRect();pickCity(e.clientX-r.left,e.clientY-r.top)}drag=null});
+map.addEventListener('pointercancel',()=>{drag=null;map.classList.remove('dragging')});map.addEventListener('wheel',e=>{e.preventDefault();const r=map.getBoundingClientRect();setZoom(zoom*(e.deltaY<0?1.2:1/1.2),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+document.querySelector('#zoomIn').onclick=()=>setZoom(zoom*1.35);document.querySelector('#zoomOut').onclick=()=>setZoom(zoom/1.35);document.querySelector('#home').onclick=()=>{zoom=1;camera={x:0,y:0};draw()};
+window.addEventListener('keydown',e=>{const keys={ArrowLeft:[-45,0],ArrowRight:[45,0],ArrowUp:[0,-35],ArrowDown:[0,35]};if(keys[e.key]){e.preventDefault();camera.x+=keys[e.key][0]/(scale*zoom);camera.y+=keys[e.key][1]/(scale*zoom);cameraClamp();draw()}if(e.key==='+'||e.key==='=')setZoom(zoom*1.25);if(e.key==='-')setZoom(zoom/1.25)});
+new ResizeObserver(resize).observe(map);resize();updateUI();
+</script></body></html>
+
